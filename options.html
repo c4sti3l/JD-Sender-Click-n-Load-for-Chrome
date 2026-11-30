@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>JD Sender – Einstellungen</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { padding: 32px 16px; }
+    .wrap { max-width: 520px; margin: 0 auto; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-top: 16px; }
+    .card + .card { margin-top: 12px; }
+    .card h2 { font-size: 13px; margin: 0 0 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .card > * + * { margin-top: 12px; }
+    .card label[for] { display: block; }
+    .card small { display: block; margin-top: 6px; }
+    .actions { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand"><img src="icons/icon48.png" alt=""><h1>JD Sender – Einstellungen</h1></div>
+
+    <div class="card">
+      <h2>Verbindung</h2>
+      <div>
+        <label for="baseUrl"><b>JDownloader-URL</b></label>
+        <input id="baseUrl" type="text" placeholder="https://jd.example.com" style="margin-top:6px">
+        <small>Basis-URL, unter der <code>/flash/add</code> erreichbar ist.</small>
+      </div>
+      <div class="conn"><span class="dot" id="dot"></span><span id="conn">–</span></div>
+    </div>
+
+    <div class="card">
+      <h2>Verhalten</h2>
+      <label class="switch">
+        <input id="confirm" type="checkbox">
+        <span><b>Vor dem Senden bestätigen</b><small>Zeigt bei Click'n'Load einen Dialog mit Paketname und TMDB-Vorschlägen. Ohne Dialog gehen die Links sofort raus.</small></span>
+      </label>
+      <label class="switch">
+        <input id="toast" type="checkbox">
+        <span><b>Benachrichtigung auf der Seite</b><small>Zeigt nach dem Senden eine Karte mit Anzahl, Paket, Quelle und Ergebnis.</small></span>
+      </label>
+      <label class="switch">
+        <input id="intercept" type="checkbox">
+        <span><b>Click'n'Load von Webseiten abfangen</b>
+          <small>Leitet Aufrufe an <code>127.0.0.1:9666</code> / <code>localhost:9666</code> auf den JDownloader oben um.
+          Benötigt Zugriff auf alle Websites – Chrome fragt beim Speichern nach.</small></span>
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>TMDB-Vorschläge</h2>
+      <div>
+        <label for="tmdbKey"><b>TMDB-API-Schlüssel</b></label>
+        <input id="tmdbKey" type="password" placeholder="API-Schlüssel (v3) oder Read-Access-Token (v4)" autocomplete="off" style="margin-top:6px">
+        <small>Kostenlos unter <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">themoviedb.org/settings/api</a>.
+        Wird nur lokal in diesem Browser gespeichert.</small>
+      </div>
+      <div>
+        <label for="tmdbLang"><b>Sprache der Titel</b></label>
+        <input id="tmdbLang" type="text" placeholder="de-DE" style="margin-top:6px">
+        <small>z. B. <code>de-DE</code> für deutsche Titel, <code>en-US</code> für englische.</small>
+      </div>
+      <div><button id="tmdbTest" type="button">TMDB testen</button> <span id="tmdbStatus"></span></div>
+    </div>
+
+    <div class="actions">
+      <button id="save" class="primary">Speichern</button>
+      <button id="test">Verbindung testen</button>
+      <span id="status"></span>
+    </div>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

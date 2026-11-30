@@ -1,0 +1,23 @@
+# Betriebssystem
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / Tools
+.vscode/
+.idea/
+.claude/
+
+# Node (falls später Tooling dazukommt)
+node_modules/
+
+# Signierschlüssel und Pakete der Erweiterung (Schlüssel niemals einchecken!)
+*.pem
+*.crx
+*.zip
+
+# Lokale Konfiguration und Geheimnisse
+.env
+.env.*
+*.local
+*.log
